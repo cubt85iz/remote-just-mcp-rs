@@ -41,7 +41,17 @@ jobs:
       - uses: taiki-e/install-action@cargo-llvm-cov
       - run: |
           echo "### Code Coverage" >> "$GITHUB_STEP_SUMMARY"
-          cargo llvm-cov --workspace --summary-only >> "$GITHUB_STEP_SUMMARY"
+
+          # Render markdown table from JSON output.
+          cargo llvm-cov --workspace --json | jq -r '
+            .data[0] as $d |
+            [
+              "| File | Branch % | Line % | Region % |",
+              "| :--- | :---: | :---: | :---: |",
+              ($d.files[] | "| \(.filename | split("/") | last) | \(.summary.branches.percent * 10 | round / 10)% | \(.summary.lines.percent * 10 | round / 10)% | \(.summary.regions.percent * 10 | round / 10)% |"),
+              "| **TOTAL** | \($d.totals.branches.percent * 10 | round / 10)% | \($d.totals.lines.percent * 10 | round / 10)% | \($d.totals.regions.percent * 10 | round / 10)% |"
+            ] | .[]
+          ' >> "$GITHUB_STEP_SUMMARY"
 
   # JOB 4: Security check.
   audit:
