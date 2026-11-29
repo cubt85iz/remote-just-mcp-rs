@@ -58,7 +58,7 @@ jobs:
               "\(fmt_pct($m.percent))% (\($m.covered)/\($m.count))";
             [
               "| File | Function % | Line % | Region % |",
-              "| :--- | :---: | :---: | :---: |",
+              "| :--- | :--- | :--- | :--- |",
               ($d.files[] | "| \(.filename | split("/") | last) | \(fmt(.summary.functions)) | \(fmt(.summary.lines)) | \(fmt(.summary.regions)) |"),
               "| **TOTAL** | \(fmt($d.totals.functions)) | \(fmt($d.totals.lines)) | \(fmt($d.totals.regions)) |"
             ] | .[]
