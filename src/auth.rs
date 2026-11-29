@@ -32,7 +32,6 @@ impl FromRef<crate::AppState> for Arc<crate::config::Config> {
     }
 }
 
-#[axum::async_trait]
 impl<S> FromRequestParts<S> for ApiKey
 where
     Arc<crate::AppState>: FromRef<S>,
