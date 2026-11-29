@@ -45,12 +45,20 @@ jobs:
           # Render markdown table from JSON output.
           cargo llvm-cov --workspace --json | jq -r '
             .data[0] as $d |
-            def fmt($m): "\($m.percent * 10 | round / 10)% (\($m.covered)/\($m.count))";
+            def fmt_pct($p):
+              (($p * 100 | round) / 100 | tostring) as $s |
+              if ($s | contains(".")) then
+                ($s | split(".")) as [$whole, $frac] |
+                if ($frac | length) == 1 then "\($whole).\($frac)0" else $s end
+              else
+                "\($s).00"
+              end;
+            def fmt($m): "\(fmt_pct($m.percent))% (\($m.covered)/\($m.count))";
             [
-              "| File | Function % | Line % | Region % |",
+              "| Filename | Function % | Line % | Region % |",
               "| :--- | :---: | :---: | :---: |",
               ($d.files[] | "| \(.filename | split("/") | last) | \(fmt(.summary.functions)) | \(fmt(.summary.lines)) | \(fmt(.summary.regions)) |"),
-              "| **TOTAL** | \(fmt($d.totals.functions)) | \(fmt($d.totals.lines)) | \(fmt($d.totals.regions)) |"
+              "| **Totals** | \(fmt($d.totals.functions)) | \(fmt($d.totals.lines)) | \(fmt($d.totals.regions)) |"
             ] | .[]
           ' >> "$GITHUB_STEP_SUMMARY"
 
