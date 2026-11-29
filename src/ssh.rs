@@ -38,16 +38,13 @@ pub struct SSHClient {
 }
 
 fn name_pattern() -> &'static Regex {
-    NAME_PATTERN.get_or_init(|| {
-        Regex::new(r"^[a-zA-Z0-9\-_]+$")
-            .expect("Invalid name regex pattern")
-    })
+    NAME_PATTERN
+        .get_or_init(|| Regex::new(r"^[a-zA-Z0-9\-_]+$").expect("Invalid name regex pattern"))
 }
 
 fn recipe_pattern() -> &'static Regex {
     RECIPE_PATTERN.get_or_init(|| {
-        Regex::new(r"(?m)^([a-zA-Z0-9\-_]+)\s*:[ \t]*(.*)$")
-            .expect("Invalid recipe regex pattern")
+        Regex::new(r"(?m)^([a-zA-Z0-9\-_]+)\s*:[ \t]*(.*)$").expect("Invalid recipe regex pattern")
     })
 }
 
@@ -128,12 +125,12 @@ impl SSHClient {
 
     fn parse_recipes(output: &str) -> Vec<Recipe> {
         recipe_pattern()
-        .captures_iter(output)
-        .map(|cap| Recipe {
-            name: cap[1].to_string(),
-            description: cap[2].trim().to_string(),
-        })
-        .collect()
+            .captures_iter(output)
+            .map(|cap| Recipe {
+                name: cap[1].to_string(),
+                description: cap[2].trim().to_string(),
+            })
+            .collect()
     }
 }
 
@@ -252,7 +249,9 @@ build: Builds the project"#;
 
         let expected_dir = shell_escape::escape(Cow::Borrowed("/var/my app"));
         let expected_arg = shell_escape::escape(Cow::Borrowed("msg=hello world"));
-        assert!(cmd.contains(&format!("--command-dir {expected_dir} run-task_1 {expected_arg}")));
+        assert!(cmd.contains(&format!(
+            "--command-dir {expected_dir} run-task_1 {expected_arg}"
+        )));
     }
 
     #[test]
