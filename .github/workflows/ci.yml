@@ -45,11 +45,12 @@ jobs:
           # Render markdown table from JSON output.
           cargo llvm-cov --workspace --json | jq -r '
             .data[0] as $d |
+            def fmt($m): "\($m.percent * 10 | round / 10)% (\($m.covered)/\($m.count))";
             [
-              "| File | Branch % | Line % | Region % |",
+              "| File | Function % | Line % | Region % |",
               "| :--- | :---: | :---: | :---: |",
-              ($d.files[] | "| \(.filename | split("/") | last) | \(.summary.branches.percent * 10 | round / 10)% | \(.summary.lines.percent * 10 | round / 10)% | \(.summary.regions.percent * 10 | round / 10)% |"),
-              "| **TOTAL** | \($d.totals.branches.percent * 10 | round / 10)% | \($d.totals.lines.percent * 10 | round / 10)% | \($d.totals.regions.percent * 10 | round / 10)% |"
+              ($d.files[] | "| \(.filename | split("/") | last) | \(fmt(.summary.functions)) | \(fmt(.summary.lines)) | \(fmt(.summary.regions)) |"),
+              "| **TOTAL** | \(fmt($d.totals.functions)) | \(fmt($d.totals.lines)) | \(fmt($d.totals.regions)) |"
             ] | .[]
           ' >> "$GITHUB_STEP_SUMMARY"
 
