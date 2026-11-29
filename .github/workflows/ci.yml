@@ -53,12 +53,14 @@ jobs:
               else
                 "\($s).00"
               end;
-            def fmt($m): "\(fmt_pct($m.percent))% (\($m.covered)/\($m.count))";
+            def fmt($m):
+              (if $m.percent < 80 then "⚠️ " else "✅ " end) +
+              "\(fmt_pct($m.percent))% (\($m.covered)/\($m.count))";
             [
-              "| Filename | Function % | Line % | Region % |",
+              "| File | Function % | Line % | Region % |",
               "| :--- | :---: | :---: | :---: |",
               ($d.files[] | "| \(.filename | split("/") | last) | \(fmt(.summary.functions)) | \(fmt(.summary.lines)) | \(fmt(.summary.regions)) |"),
-              "| **Totals** | \(fmt($d.totals.functions)) | \(fmt($d.totals.lines)) | \(fmt($d.totals.regions)) |"
+              "| **TOTAL** | \(fmt($d.totals.functions)) | \(fmt($d.totals.lines)) | \(fmt($d.totals.regions)) |"
             ] | .[]
           ' >> "$GITHUB_STEP_SUMMARY"
 
