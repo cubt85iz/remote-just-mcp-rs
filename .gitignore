@@ -1,0 +1,23 @@
+# --- Rust/Cargo ---
+# The build directory where compiled binaries and artifacts are stored.
+/target/
+
+# --- Secrets & Environment ---
+.env
+# Catch variations like .env.local, .env.production, etc.
+.env.*
+
+# --- Documentation/Templates ---
+# DO NOT ignore .env.example. This is a template for other 
+# developers to know which keys are required without seeing the values.
+!.env.example
+
+# --- IDE & Editor Specifics ---
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Operating System Noise ---
+.DS_Store
+Thumbs.db
