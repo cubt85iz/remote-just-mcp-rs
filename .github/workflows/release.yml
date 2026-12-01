@@ -48,7 +48,7 @@ jobs:
 
       - name: Install cargo-binstall
         run: |
-          curl -L https://github.com/cargo-bins/cargo-binstall/releases/latest/download/cargo-binstall-x86_64-unknown-linux-musl.tar.gz | tar xz && mv cargo-binstall /usr/local/bin/
+          curl -L https://github.com/cargo-bins/cargo-binstall/releases/latest/download/cargo-binstall-x86_64-unknown-linux-musl.tgz | tar xz && mv cargo-binstall /usr/local/bin/
 
       - name: Install cargo-cyclonedx
         run: cargo binstall -y cargo-cyclonedx
