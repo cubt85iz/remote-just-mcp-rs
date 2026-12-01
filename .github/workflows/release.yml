@@ -40,8 +40,8 @@ jobs:
         with:
           targets: x86_64-unknown-linux-musl # This creates a truly static binary
 
-      - name: Install MUSL tools
-        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y musl-tools perl make pkg-config libc6-dev
 
       - name: Build Static Binary
         run: cargo build --release --target x86_64-unknown-linux-musl

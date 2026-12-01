@@ -20,6 +20,7 @@ dotenvy = "0.15"
 shell-escape = "0.1"
 shell-words = "1.1"
 async-trait = "0.1"
+openssl = { version = "0.10", features = ["vendored"] }
 
 # Logging & Error Handling
 tracing = "0.1"
