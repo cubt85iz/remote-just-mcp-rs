@@ -1,6 +1,6 @@
 # Default recipe: lists all available commands
 default:
-    @just --list
+  @just --list
 
 # Enters the development toolbox for building the project in Fedora Silverblue.
 enter-toolbox:
@@ -17,32 +17,32 @@ enter-toolbox:
 
   # 1. Check if the image exists in Podman
   if ! podman image inspect "${IMAGE_NAME}" > /dev/null 2>&1; then
-      echo "⚠️  Image '${IMAGE_NAME}' not found."
-      echo "🚀 Building toolbox image from Containerfile..."
+    echo "⚠️  Image '${IMAGE_NAME}' not found."
+    echo "🚀 Building toolbox image from Containerfile..."
       
-      if ! podman build -f toolbox.containerfile -t "${IMAGE_NAME}" .; then
-          echo "❌ Error: Failed to build toolbox image." >&2
-          exit 1
-      fi
-      echo "✅ Image built successfully."
+    if ! podman build -f toolbox.containerfile -t "${IMAGE_NAME}" .; then
+      echo "❌ Error: Failed to build toolbox image." >&2
+      exit 1
+    fi
+    echo "✅ Image built successfully."
   else
-      echo "✅ Image '${IMAGE_NAME}' is ready."
+    echo "✅ Image '${IMAGE_NAME}' is ready."
   fi
 
   # 2. Ensure the CONTAINER exists
   # We use podman ps with a filter to check for the exact container name.
   # The regex ^/${CONTAINER_NAME}$ ensures we do not match 'my-rust-dev-2' etc.
   if [ -z "$(podman ps -a -q -f name=^/${CONTAINER_NAME}$)" ]; then
-      echo "⚠️  Container '${CONTAINER_NAME}' does not exist."
-      echo "🚀 Creating container '${CONTAINER_NAME}' using image '${IMAGE_NAME}'..."
-      
-      if ! toolbox create --image "${IMAGE_NAME}" "${CONTAINER_NAME}"; then
-          echo "❌ Error: Failed to create toolbox container." >&2
-          exit 1
-      fi
-      echo "✅ Container created successfully."
+    echo "⚠️  Container '${CONTAINER_NAME}' does not exist."
+    echo "🚀 Creating container '${CONTAINER_NAME}' using image '${IMAGE_NAME}'..."
+    
+    if ! toolbox create --image "${IMAGE_NAME}" "${CONTAINER_NAME}"; then
+      echo "❌ Error: Failed to create toolbox container." >&2
+      exit 1
+    fi
+    echo "✅ Container created successfully."
   else
-      echo "✅ Container '${CONTAINER_NAME}' is ready."
+    echo "✅ Container '${CONTAINER_NAME}' is ready."
   fi
 
   # 3. Enter the toolbox
@@ -53,41 +53,41 @@ enter-toolbox:
 
 # Build the project in debug mode
 build:
-    cargo build
+  cargo build
 
 # Build a container image for the project
 build-image target="remote-just-mcp-rs:latest":
-    @podman build -t {{ target }} -f Containerfile . 
+  @podman build -t {{ target }} -f Containerfile . 
 
 # Build the project in release mode
 build-release:
-    cargo build --release
+  cargo build --release
 
 # Build a static MUSL binary for distribution
 # Note: Requires `rustup target add x86_64-unknown-linux-musl`
 build-static:
-    cargo build --release --target x86_64-unknown-linux-musl
+  cargo build --release --target x86_64-unknown-linux-musl
 
 # Run all tests in the workspace
 test:
-    @cargo llvm-cov clean --workspace
-    @cargo llvm-cov --workspace
+  @cargo llvm-cov clean --workspace
+  @cargo llvm-cov --workspace
 
 # Run clippy linting (fails on warnings)
 lint:
-    cargo clippy --workspace --all-targets -- -D warnings
+  cargo clippy --workspace --all-targets -- -D warnings
 
 # Format the code using rustfmt
 fmt:
-    cargo fmt --all
+  cargo fmt --all
 
 # Run all quality checks: formatting, linting, and testing
 check: fmt lint test
 
 # Remove all build artifacts
 clean:
-    cargo clean
+  cargo clean
 
 # Help command to see documentation for recipes
 help:
-    @just --list
+  @just --list
