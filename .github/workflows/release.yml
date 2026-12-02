@@ -54,7 +54,7 @@ jobs:
         run: cargo binstall -y cargo-cyclonedx
 
       - name: Generate SBOM
-        run: cargo cyclonedx --format json --override-filename sbom.json
+        run: cargo cyclonedx --format json --override-filename sbom
 
       - name: Final Security Audit
         run: |
