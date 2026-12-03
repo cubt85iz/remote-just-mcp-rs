@@ -15,6 +15,9 @@ RUN dnf install -y \
     musl-devel \
     musl-gcc \
     make \
+    perl \
+    perl-FindBin \
+    perl-IPC-Cmd \
     git \
     openssh-clients \
     && dnf clean all
